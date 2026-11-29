@@ -10,6 +10,12 @@ See the [releases for i18n-check](https://codeberg.org/activist-org/i18n-check/r
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
+## i18n-check v1.22.1
+
+### ⬆️ Dependencies
+
+- All production and development dependencies were updated.
+
 ## i18n-check 1.22.0
 
 ### ✨ Features
