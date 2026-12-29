@@ -12,6 +12,7 @@ check/
     unused_keys
     non_source_keys
     repeat_values
+    empty_values
     repeat_keys
     sorted_keys
     nested_files

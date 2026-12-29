@@ -4,6 +4,7 @@
 //   - "i18n._global.repeat_value_hello_global"
 //   - "i18n._global.repeat_key"
 //   - "i18n.repeat_value_single_file"
+//   - "i18n.test_file.empty_value"
 //   - "i18n.test_file.form_button_aria_label"
 //   - "i18n.test_file.fox_image_alt_text"
 //   - i18n.test_file.hello_test_file  // no quotes or backticks

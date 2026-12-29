@@ -229,6 +229,10 @@ You can run these checks across your codebase:
 | repeat values that can be    | (``rv``)           | only needs to localize one of them.    |                                        |
 | combined into a single key?  |                    |                                        |                                        |
 +------------------------------+--------------------+----------------------------------------+----------------------------------------+
+| Does the source file have    | ``empty-values``   | Add a value for each empty key or      | n/a                                    |
+| keys with empty string       | (``ev``)           | remove it so translations are          |                                        |
+| values?                      |                    | complete.                              |                                        |
++------------------------------+--------------------+----------------------------------------+----------------------------------------+
 | Are the i18n source and      | ``sorted-keys``    | Sort them alphabetically to reduce     | ``--fix`` (``-f``) to sort the i18n    |
 | target locale files sorted   | (``sk``)           | merge conflicts from the files         | files automatically.                   |
 | alphabetically?              |                    | changing. Sorting is done such that    |                                        |
@@ -332,6 +336,8 @@ The following details the potential contents of this file:
      repeat-keys:
        active: true
      repeat-values:
+       active: true
+     empty-values:
        active: true
      sorted-keys:
        active: true

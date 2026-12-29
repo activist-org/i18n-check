@@ -223,6 +223,16 @@ class TestCliMain(unittest.TestCase):
 
         mock_repeat_values_check.assert_called_once()
 
+    @patch("i18n_check.cli.main.empty_values_check")
+    def test_main_empty_values(self, mock_empty_values_check):
+        """
+        Test that `empty_values_check` is called for the --empty-values flag.
+        """
+        with patch("sys.argv", ["i18n-check", "--empty-values"]):
+            main()
+
+        mock_empty_values_check.assert_called_once()
+
     @patch("i18n_check.cli.main.nested_files_check")
     def test_main_nested_files(self, mock_nested_files_check):
         """
