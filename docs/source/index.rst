@@ -185,8 +185,14 @@ These are some example commands:
 
    i18n-check -nsk -d
 
+**Delete Empty Values**
+
+.. code-block:: bash
+
+   i18n-check -ev -d
+
 .. note::
-   We use ``--delete`` (``-d``) instead of ``--fix`` (``-f``) for unused and non-source keys so they're not deleted during ``i18n-check --all --fix``. Delete must be passed explicitly.
+   We use ``--delete`` (``-d``) instead of ``--fix`` (``-f``) for unused, non-source, and empty value keys so they're not deleted during ``i18n-check --all --fix``. Delete must be passed explicitly.
 
 Checks
 ------
@@ -228,6 +234,10 @@ You can run these checks across your codebase:
 | Does the source file have    | ``repeat-values``  | Combine them so the localization team  | n/a                                    |
 | repeat values that can be    | (``rv``)           | only needs to localize one of them.    |                                        |
 | combined into a single key?  |                    |                                        |                                        |
++------------------------------+--------------------+----------------------------------------+----------------------------------------+
+| Does the source file have    | ``empty-values``   | Add a value for each empty key or      | ``--delete`` (``-d``) to delete empty  |
+| keys with empty string       | (``ev``)           | remove it so translations are          | value keys from all JSON files         |
+| values?                      |                    | complete.                              | automatically.                         |
 +------------------------------+--------------------+----------------------------------------+----------------------------------------+
 | Are the i18n source and      | ``sorted-keys``    | Sort them alphabetically to reduce     | ``--fix`` (``-f``) to sort the i18n    |
 | target locale files sorted   | (``sk``)           | merge conflicts from the files         | files automatically.                   |
@@ -332,6 +342,8 @@ The following details the potential contents of this file:
      repeat-keys:
        active: true
      repeat-values:
+       active: true
+     empty-values:
        active: true
      sorted-keys:
        active: true

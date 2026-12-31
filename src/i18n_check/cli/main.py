@@ -13,6 +13,7 @@ from rich import print as rprint
 from i18n_check.check.all_checks import run_all_checks
 from i18n_check.check.alt_texts import alt_texts_check_and_fix
 from i18n_check.check.aria_labels import aria_labels_check_and_fix
+from i18n_check.check.empty_values import empty_value_keys, empty_values_check
 from i18n_check.check.key_formatting import (
     invalid_key_formats_check_and_fix,
     invalid_keys_by_format,
@@ -211,6 +212,30 @@ def run_repeat_values_with_parameters(args: Namespace) -> None:
     )
 
 
+def run_empty_values_with_parameters(args: Namespace) -> None:
+    """
+    Check if values in the i18n-src file have empty strings.
+
+    Parameters
+    ----------
+    args : Namespace
+        CLI namespace args for use in the function.
+        Note: Included as we pass args in dispatch_i18n_checks.
+
+    Returns
+    -------
+    None
+        Checks for empty strings and prints the result via the terminal.
+    """
+    if args.delete:
+        from i18n_check.check.empty_values import empty_values_check_and_delete
+
+        empty_values_check_and_delete(empty_value_keys=empty_value_keys)
+
+    else:
+        empty_values_check(empty_value_keys=empty_value_keys)
+
+
 def run_sorted_keys_with_parameters(args: Namespace) -> None:
     """
     Check if all the i8n-check's JSON files are sorted alphabetically.
@@ -337,6 +362,7 @@ def dispatch_i18n_checks(args: Namespace) -> bool:
         "non_source_keys": run_non_source_keys_with_parameters,
         "repeat_keys": run_repeat_keys_with_parameters,
         "repeat_values": run_repeat_values_with_parameters,
+        "empty_values": run_empty_values_with_parameters,
         "sorted_keys": run_sorted_keys_with_parameters,
         "nested_files": run_nested_files_with_parameters,
         "missing_keys": run_missing_keys_with_parameters,
@@ -383,6 +409,7 @@ def main() -> None:
         --non-source-keys (-nsk): Check if i18n translation JSON files have keys that are not in the source file.
         --repeat-keys (-rk): Check for duplicate keys in i18n JSON files.
         --repeat-values (-rv): Check if values in the i18n-src file have repeat strings.
+        --empty-values (-ev): Check if values in the i18n-src file have empty strings.
         --sorted-keys (-sk): Check if all i18n JSON files have keys sorted alphabetically.
         --nested-files (-nf): Check for nested i18n source and translation keys.
         --missing-keys (-mk): Check for missing keys in locale files.
@@ -390,7 +417,7 @@ def main() -> None:
         --alt-texts (-at): Check for appropriate punctuation in alt text keys.
         --fix (-f): Automatically fix key issues. Can be used with -kf, -kn, -nk, -sk, -mk, -al, -at or -nf.
         --locale (-l): Specify locale for interactive key addition.
-        --delete (-d): Delete unused keys or non-source keys from JSON files. Can be used with -uk or -nsk.
+        --delete (-d): Delete unused keys, non-source keys, or empty value keys from JSON files. Can be used with -uk, -nsk, or -ev.
 
     Examples
     --------
@@ -498,6 +525,13 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "-ev",
+        "--empty-values",
+        action="store_true",
+        help="Check if values in the i18n-src file have empty strings.",
+    )
+
+    parser.add_argument(
         "-sk",
         "--sorted-keys",
         action="store_true",
@@ -550,7 +584,7 @@ def main() -> None:
         "-d",
         "--delete",
         action="store_true",
-        help="Delete unused keys or non-source keys from JSON files. Can be used with -uk or -nsk.",
+        help="Delete unused keys, non-source keys, or empty value keys from JSON files. Can be used with -uk, -nsk, or -ev.",
     )
 
     # MARK: Run CLI

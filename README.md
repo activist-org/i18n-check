@@ -176,8 +176,14 @@ i18n-check -uk -d
 i18n-check -nsk -d
 ```
 
+**Delete Empty Values**
+
+```bash
+i18n-check -ev -d
+```
+
 > [!NOTE]
-> We use `--delete` (`-d`) instead of `--fix` (`-f`) for unused and non-source keys so they're not deleted during `i18n-check --all --fix`. Delete must be passed explicitly.
+> We use `--delete` (`-d`) instead of `--fix` (`-f`) for unused, non-source, and empty value keys so they're not deleted during `i18n-check --all --fix`. Delete must be passed explicitly.
 
 ## Checks
 
@@ -194,6 +200,7 @@ You can run these checks across your codebase:
 | Do the target locale files have keys that are not in the source file?                        | `non-source-keys` (`nsk`) | Remove them as they won't be used in the application.                                                                                                                                   | `--delete` (`-d`) to delete non-source keys from target JSON files automatically.                                                                        |
 | Do any of localization files have repeat keys?                                               | `repeat-keys` (`rk`)      | Separate them so that the values are not mixed when they're in production. <br> <br> **Note:** The existence of repeat keys prevents keys from being sorted by the `sorted-keys` check. | n/a                                                                                                                                                      |
 | Does the source file have repeat values that can be combined into a single key?              | `repeat-values` (`rv`)    | Combine them so the localization team only needs to localize one of them.                                                                                                               | n/a                                                                                                                                                      |
+| Does the source file have keys with empty string values?                                     | `empty-values` (`ev`)     | Add a value for each empty key or remove it so translations are complete.                                                                                                               | `--delete` (`-d`) to delete empty value keys from all JSON files automatically.                                                                          |
 | Are the i18n source and target locale files sorted alphabetically?                           | `sorted-keys` (`sk`)      | Sort them alphabetically to reduce merge conflicts from the files changing. Sorting is done such that periods come before underscores (some JSON extensions do otherwise).              | `--fix` (`-f`) to sort the i18n files automatically. <br> <br> **Note:** The `--fix` option for other checks will sort the keys if this check is active. |
 | Do the i18n files contain nested JSON structures?                                            | `nested-files` (`nf`)     | Flatten them to make replacing invalid keys easier with find-and-replace all.                                                                                                           | `--fix` (`-f`) to flatten JSON files                                                                                                                     |
 | Are any keys from the source file missing in the locale files?                               | `missing-keys` (`mk`)     | Add the missing keys to ensure all translations are complete. <br> Keys with empty string values are considered missing.                                                                | `--fix --locale ENTER_ISO_2_CODE` (`-f -l ENTER_ISO_2_CODE`) to interactively add missing keys.                                                          |
@@ -270,6 +277,8 @@ checks:
   repeat-keys:
     active: true
   repeat-values:
+    active: true
+  empty-values:
     active: true
   sorted-keys:
     active: true

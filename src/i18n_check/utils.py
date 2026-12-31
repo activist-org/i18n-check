@@ -256,6 +256,14 @@ if (
 ):
     config_repeat_values_active = config["checks"]["repeat-values"]["active"]
 
+# MARK: Empty Values
+
+# Note: We don't have skipped files or directories for empty-values.
+config_empty_values_active = config_global_active
+
+if "empty-values" in config["checks"] and "active" in config["checks"]["empty-values"]:
+    config_empty_values_active = config["checks"]["empty-values"]["active"]
+
 # MARK: Unused Keys
 
 config_unused_keys_active = config_global_active

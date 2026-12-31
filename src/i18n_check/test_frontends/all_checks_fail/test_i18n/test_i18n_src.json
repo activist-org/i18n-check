@@ -9,6 +9,7 @@
   "i18n.test_file.nested_example": {
     "nested_key": "This key should not be nested"
   },
+  "i18n.test_file.empty_value": "",
   "i18n.test_file.repeat_key_lower": "this key is duplicated, but the value is not",
   "i18n.test_file.incorrectly-formatted-key": "This key isn't formatted correctly",
   "i18n.test_file.hello_test_file": "Hello, test file!",

@@ -34,8 +34,8 @@ invalid_format_pass = audit_invalid_i18n_key_formats(
 @pytest.mark.parametrize(
     "i18n_map, expected_output",
     [
-        (len(i18n_map_fail), 15),
-        (len(map_keys_to_files()), 15),
+        (len(i18n_map_fail), 16),
+        (len(map_keys_to_files()), 16),
         (
             set(i18n_map_fail["i18n._global.repeat_value_hello_global"]),
             {

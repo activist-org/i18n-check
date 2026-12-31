@@ -94,6 +94,7 @@ def config_file_is_valid() -> bool:
         "non-source-keys",
         "repeat-keys",
         "repeat-values",
+        "empty-values",
         "sorted-keys",
         "nested-files",
         "missing-keys",

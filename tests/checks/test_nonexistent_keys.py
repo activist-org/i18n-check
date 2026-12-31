@@ -44,8 +44,8 @@ all_i18n_used = get_used_i18n_keys(search_directories=[nonexistent_keys_search_d
     "used_keys, expected_output",
     [
         (len(i18n_used_pass), 7),
-        (len(i18n_used_fail), 16),
-        (len(all_i18n_used), 16),
+        (len(i18n_used_fail), 17),
+        (len(all_i18n_used), 17),
         (
             i18n_used_fail,
             {
@@ -55,6 +55,7 @@ all_i18n_used = get_used_i18n_keys(search_directories=[nonexistent_keys_search_d
                 "i18n.sub_dir._global.hello_sub_dir",
                 "i18n.sub_dir_first_file.hello_sub_dir_first_file",
                 "i18n.sub_dir_second_file.hello_sub_dir_second_file",
+                "i18n.test_file.empty_value",
                 "i18n.test_file.form_button_aria_label",
                 "i18n.test_file.fox_image_alt_text",
                 "i18n.test_file.incorrectly-formatted-key",

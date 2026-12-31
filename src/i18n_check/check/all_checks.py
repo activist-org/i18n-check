@@ -19,6 +19,7 @@ from rich import print as rprint
 
 from i18n_check.check.alt_texts import alt_texts_check_and_fix
 from i18n_check.check.aria_labels import aria_labels_check_and_fix
+from i18n_check.check.empty_values import empty_value_keys, empty_values_check
 from i18n_check.check.key_formatting import (
     invalid_key_formats_check_and_fix,
     invalid_keys_by_format,
@@ -45,6 +46,7 @@ from i18n_check.check.unused_keys import unused_keys, unused_keys_check
 from i18n_check.utils import (
     config_alt_texts_active,
     config_aria_labels_active,
+    config_empty_values_active,
     config_key_formatting_active,
     config_key_naming_active,
     config_missing_keys_active,
@@ -122,6 +124,7 @@ def run_all_checks(args: argparse.Namespace) -> None:
         - Non-source key detection
         - Repeated key detection
         - Repeated value detection
+        - Empty value detection
         - Sorted keys validation
         - Nested key detection
         - Missing key detection
@@ -203,6 +206,18 @@ def run_all_checks(args: argparse.Namespace) -> None:
             )
         ],
         "repeat-values",
+    )
+
+    all_checks_configuration["config_empty_values_active"] = (
+        config_empty_values_active,
+        [
+            partial(
+                empty_values_check,
+                empty_value_keys=empty_value_keys,
+                all_checks_enabled=True,
+            )
+        ],
+        "empty-values",
     )
 
     all_checks_configuration["config_sorted_keys_active"] = (
