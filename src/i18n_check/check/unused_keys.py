@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n-src file has keys that are not used in the codebase.
+Check if the i18n-src file has keys that are not used in the codebase.
 
 If yes, suggest that they be removed from the i18n-src.
 
@@ -9,7 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -uk
-We need the message for the option to delete the keys.
+>>> i18n-check -uk -d  # to delete unused keys automatically
 """
 
 import json

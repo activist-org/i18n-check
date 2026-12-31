@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if i18n JSON files have keys sorted alphabetically.
+Check if i18n JSON files have keys sorted alphabetically.
 
 If not, reports the files that need sorting and optionally fixes them.
 
@@ -9,7 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -sk
->>> i18n-check -sk -f  # to fix issues automatically
+>>> i18n-check -sk -f  # to fix key sorting automatically
 """
 
 import json

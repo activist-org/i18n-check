@@ -119,7 +119,7 @@ def run_nonexistent_keys_with_parameters(args: Namespace) -> None:
     Returns
     -------
     None
-        Checks if there's non existent keys and prints the result via the terminal.
+        Check if there's non existent keys and prints the result via the terminal.
     """
     nonexistent_keys_check_and_fix(all_used_i18n_keys=all_used_i18n_keys, fix=args.fix)
 
@@ -248,7 +248,7 @@ def run_sorted_keys_with_parameters(args: Namespace) -> None:
     Returns
     -------
     None
-        Checks if the keys are sorted alphabetically and prints the result via the terminal.
+        Check if the keys are sorted alphabetically and prints the result via the terminal.
     """
     sorted_keys_check_and_fix(fix=args.fix)
 
@@ -265,7 +265,7 @@ def run_nested_files_with_parameters(args: Namespace) -> None:
     Returns
     -------
     None
-        Checks if the files are nested, then fixes it and prints the result via the terminal.
+        Check if the files are nested, then fixes it and prints the result via the terminal.
     """
     if args.fix:
         nested_files_check_and_fix()

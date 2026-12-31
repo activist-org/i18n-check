@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if aria label keys (ending with '_aria_label') have appropriate punctuation.
+Check if aria label keys (ending with '_aria_label') have appropriate punctuation.
 
 Aria labels should not end with periods as they are read aloud by screen readers
 and ending punctuation can affect the reading experience.
@@ -10,7 +10,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -al
->>> i18n-check -al -f  # to fix issues automatically
+>>> i18n-check -al -f  # to fix aria labels automatically
 """
 
 import sys

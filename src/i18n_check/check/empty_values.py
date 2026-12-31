@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n-src file has empty string values.
+Check if the i18n-src file has empty string values.
 
 If yes, report the keys with empty values so they can be filled in or removed.
 
@@ -9,6 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -ev
+>>> i18n-check -ev -d  # to delete empty values automatically
 """
 
 import json
@@ -154,6 +155,7 @@ def _remove_empty_value_keys_from_target_files(
             with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(target_data, f, indent=2, ensure_ascii=False)
                 f.write("\n")
+
             target_files_updated += 1
 
     return target_files_updated

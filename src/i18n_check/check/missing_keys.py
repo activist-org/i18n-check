@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if target locale files are missing keys that exist in the source file.
+Check if target locale files are missing keys that exist in the source file.
 
 A key is considered missing if it's not present or if its value is an empty string.
 

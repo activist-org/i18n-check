@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n-src file has invalid keys given the files in which they're used.
+Check if the i18n-src file has invalid keys given the files in which they're used.
 
 If yes, suggest new names for the keys based on the lowest possible file level usage.
 
@@ -9,7 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -kn
->>> i18n-check -kn -f  # to fix issues automatically
+>>> i18n-check -kn -f  # to fix key names automatically
 """
 
 import json

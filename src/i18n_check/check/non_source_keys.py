@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n target JSON files have keys that are not in the source file.
+Check if the i18n target JSON files have keys that are not in the source file.
 
 If yes, suggest that they be removed from the their respective JSON files.
 
@@ -9,6 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -nsk
+>>> i18n-check -ev -d  # to delete non-source keys automatically
 """
 
 import json
