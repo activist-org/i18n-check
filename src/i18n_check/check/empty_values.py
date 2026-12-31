@@ -11,14 +11,18 @@ Run the following script in terminal:
 >>> i18n-check -ev
 """
 
+import json
 import sys
+from pathlib import Path
 
 from rich import print as rprint
 
 from i18n_check.utils import (
+    config_i18n_directory,
     config_i18n_src_file,
     config_i18n_src_file_name,
     fmt_singular_or_plural,
+    get_all_json_files,
     read_json_file,
 )
 
@@ -96,6 +100,10 @@ def empty_values_check(
 
         rprint(error_message)
 
+        rprint(
+            "\n[yellow]💡 Tip: You can automatically delete empty value keys by running the --empty-values (-ev) check with the --delete (-d) flag.[/yellow]"
+        )
+
         if all_checks_enabled:
             raise ValueError("The empty values i18n check has failed.")
 
@@ -108,6 +116,136 @@ def empty_values_check(
         )
 
     return True
+
+
+def _remove_empty_value_keys_from_target_files(
+    json_files: list[str], empty_value_keys: list[str]
+) -> int:
+    """
+    Remove empty-value source keys from target localization JSON files.
+
+    Parameters
+    ----------
+    json_files : list[str]
+        A list of JSON file paths to update.
+
+    empty_value_keys : list[str]
+        A list of keys with empty values to delete.
+
+    Returns
+    -------
+    int
+        The number of target JSON files that were modified.
+    """
+    target_files_updated = 0
+    for file_path in json_files:
+        if Path(file_path).resolve() == Path(config_i18n_src_file).resolve():
+            continue
+
+        target_data = read_json_file(file_path=file_path)
+        keys_removed = False
+
+        for key in empty_value_keys:
+            if key in target_data:
+                del target_data[key]
+                keys_removed = True
+
+        if keys_removed:
+            with open(file_path, "w", encoding="utf-8") as f:
+                json.dump(target_data, f, indent=2, ensure_ascii=False)
+                f.write("\n")
+            target_files_updated += 1
+
+    return target_files_updated
+
+
+def empty_values_check_and_delete(
+    empty_value_keys: list[str], all_checks_enabled: bool = False
+) -> bool:
+    """
+    Delete keys with empty values from source and target JSON files.
+
+    Parameters
+    ----------
+    empty_value_keys : list[str]
+        A list of i18n keys that have empty string values.
+
+    all_checks_enabled : bool, optional, default=False
+        Whether all checks are being ran by the CLI.
+
+    Returns
+    -------
+    bool
+        True if the operation is successful.
+
+    Raises
+    ------
+    ValueError, sys.exit(1)
+        An error is raised and the system prints error details if there are issues with file operations.
+    """
+    if not empty_value_keys:
+        rprint(
+            "[green]✅ empty-values delete success: No empty value keys to delete.[/green]"
+        )
+        return True
+
+    try:
+        src_data = read_json_file(file_path=config_i18n_src_file)
+
+        for key in empty_value_keys:
+            if key in src_data:
+                del src_data[key]
+
+        with open(config_i18n_src_file, "w", encoding="utf-8") as f:
+            json.dump(src_data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+
+        json_files = get_all_json_files(directory=config_i18n_directory)
+        target_files_updated = _remove_empty_value_keys_from_target_files(
+            json_files=json_files, empty_value_keys=empty_value_keys
+        )
+
+        # Check if sorted-keys is enabled and sort files if needed.
+        try:
+            from i18n_check.utils import config
+
+            if config.get("checks", {}).get("sorted-keys", {}).get("active", False):
+                from i18n_check.check.sorted_keys import fix_sorted_keys
+
+                for file_path in json_files:
+                    fix_sorted_keys(file_path)
+
+                rprint(
+                    "[green]✨ Files sorted alphabetically as sorted-keys check is enabled.[/green]"
+                )
+
+        except Exception:
+            # If sorting fails, continue - deletion was successful.
+            pass
+
+        key_or_keys = fmt_singular_or_plural(c=len(empty_value_keys), s="key", p="keys")
+        file_or_files = fmt_singular_or_plural(
+            c=target_files_updated, s="file", p="files"
+        )
+
+        rprint(
+            f"[green]✅ empty-values delete success: Removed {len(empty_value_keys)} empty value {key_or_keys} "
+            f"from the i18n source file and {target_files_updated} target {file_or_files}.[/green]"
+        )
+
+        return True
+
+    except Exception as e:
+        error_message = (
+            f"[red]❌ empty-values delete error: Failed to delete keys. {str(e)}[/red]"
+        )
+        rprint(error_message)
+
+        if all_checks_enabled:
+            raise ValueError("The empty values delete operation has failed.")
+
+        else:
+            sys.exit(1)
 
 
 # MARK: Variables

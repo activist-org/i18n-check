@@ -280,6 +280,16 @@ class TestCliMain(unittest.TestCase):
 
         mock_non_source_keys_delete.assert_called_once()
 
+    @patch("i18n_check.check.empty_values.empty_values_check_and_delete")
+    def test_main_empty_values_with_delete(self, mock_empty_values_delete):
+        """
+        Test that `empty_values_check_and_delete` is called for --empty-values --delete flags.
+        """
+        with patch("sys.argv", ["i18n-check", "--empty-values", "--delete"]):
+            main()
+
+        mock_empty_values_delete.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main(argv=["first-arg-is-ignored"], exit=False)

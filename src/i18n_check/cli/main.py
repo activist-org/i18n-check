@@ -227,7 +227,13 @@ def run_empty_values_with_parameters(args: Namespace) -> None:
     None
         Checks for empty strings and prints the result via the terminal.
     """
-    empty_values_check(empty_value_keys=empty_value_keys)
+    if args.delete:
+        from i18n_check.check.empty_values import empty_values_check_and_delete
+
+        empty_values_check_and_delete(empty_value_keys=empty_value_keys)
+
+    else:
+        empty_values_check(empty_value_keys=empty_value_keys)
 
 
 def run_sorted_keys_with_parameters(args: Namespace) -> None:
@@ -411,7 +417,7 @@ def main() -> None:
         --alt-texts (-at): Check for appropriate punctuation in alt text keys.
         --fix (-f): Automatically fix key issues. Can be used with -kf, -kn, -nk, -sk, -mk, -al, -at or -nf.
         --locale (-l): Specify locale for interactive key addition.
-        --delete (-d): Delete unused keys or non-source keys from JSON files. Can be used with -uk or -nsk.
+        --delete (-d): Delete unused keys, non-source keys, or empty value keys from JSON files. Can be used with -uk, -nsk, or -ev.
 
     Examples
     --------
@@ -578,7 +584,7 @@ def main() -> None:
         "-d",
         "--delete",
         action="store_true",
-        help="Delete unused keys or non-source keys from JSON files. Can be used with -uk or -nsk.",
+        help="Delete unused keys, non-source keys, or empty value keys from JSON files. Can be used with -uk, -nsk, or -ev.",
     )
 
     # MARK: Run CLI
