@@ -10,6 +10,20 @@ See the [releases for i18n-check](https://codeberg.org/activist-org/i18n-check/r
 
 Emojis for the following are chosen based on [gitmoji](https://gitmoji.dev/).
 
+## i18n-check v1.23.0
+
+### ✨ Features
+
+- The `empty-values` (`ev`) check was added to report if values in the JSON files are empty strings ([#131](https://codeberg.org/activist-org/i18n-check/issues/131)).
+
+### 🐛 Bug Fixes
+
+- The `missing-keys` check for if a value is empty, thus being missing, was modified to also detect values that are only whitespace.
+
+### ⬆️ Dependencies
+
+- All production and development dependencies were updated.
+
 ## i18n-check v1.22.1
 
 ### ⬆️ Dependencies

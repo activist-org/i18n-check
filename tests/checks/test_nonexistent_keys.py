@@ -516,7 +516,7 @@ def test_nonexistent_keys_check_and_fix_no_fix(
         all_used_i18n_keys=used_keys,
         i18n_src_dict=i18n_src_dict,
         i18n_src_file=i18n_src_file,
-        src_directories=src_dir,
+        src_directories=[src_dir],
         all_checks_enabled=True,
         fix=False,
     )
@@ -551,7 +551,7 @@ def test_nonexistent_keys_check_and_fix_with_fix(
         all_used_i18n_keys=used_keys,
         i18n_src_dict=i18n_src_dict,
         i18n_src_file=i18n_src_file,
-        src_directories=src_dir,
+        src_directories=[src_dir],
         fix=True,
     )
 
@@ -560,7 +560,7 @@ def test_nonexistent_keys_check_and_fix_with_fix(
         all_used_i18n_keys=used_keys,
         i18n_src_dict=i18n_src_dict,
         i18n_src_file=i18n_src_file,
-        src_directories=src_dir,
+        src_directories=[src_dir],
     )
 
 

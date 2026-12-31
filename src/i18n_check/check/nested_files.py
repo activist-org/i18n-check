@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if i18n-dir contains JSON files with nested JSON objects.
+Check if i18n-dir contains JSON files with nested JSON objects.
 
 If yes, warns the user that this structure makes replacing invalid keys more difficult.
 
@@ -9,7 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -nf
->>> i18n-check -nf -f  # to fix issues automatically
+>>> i18n-check -nf -f  # to fix nested files automatically
 """
 
 import json

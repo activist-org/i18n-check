@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if target locale files are missing keys that exist in the source file.
+Check if target locale files are missing keys that exist in the source file.
 
 A key is considered missing if it's not present or if its value is an empty string.
 
@@ -89,7 +89,11 @@ def get_missing_keys_by_locale(
         missing_keys = [
             key
             for key in all_src_keys
-            if key not in locale_keys or locale_dict.get(key) == ""
+            if key not in locale_keys
+            or (
+                isinstance(locale_dict.get(key), str)
+                and locale_dict.get(key).strip() == ""
+            )
         ]
 
         # Calculate the percentage of missing keys.

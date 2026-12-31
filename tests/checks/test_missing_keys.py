@@ -58,7 +58,7 @@ def test_get_missing_keys_by_locale_fail() -> None:
         "i18n.sub_dir._global.hello_sub_dir",
         "i18n.sub_dir_first_file.hello_sub_dir_first_file",  # has empty value
         "i18n.sub_dir_second_file.hello_sub_dir_second_file",
-        "i18n.test_file.empty_value",
+        "i18n.test_file.empty_value",  # is just missing
         "i18n.test_file.hello_test_file",  # has empty value
         "i18n.test_file.incorrectly-formatted-key",
         "i18n.test_file.nested_example",
@@ -207,7 +207,10 @@ def test_add_missing_keys_interactively_with_translations(
     Test that add_missing_keys_interactively adds translations and sorts keys.
     """
     # Mock user input for all translations all except the first being skipped automatically or explicitly.
-    mock_prompt.side_effect = ["Locale translation"] + [
+    mock_prompt.side_effect = [
+        "",  # skips i18n.test_file.empty_value in the source file
+        "Locale translation",
+    ] + [
         "",
         "",
         "",
@@ -234,8 +237,8 @@ def test_add_missing_keys_interactively_with_translations(
     expected_content = {
         "i18n._global.hello_global": "Hello, global in another language!",
         "i18n._global.not_in_i18n_src": "A reference that can't be used.",
+        "i18n._global.repeat_value_hello_global": "Locale translation",
         "i18n.sub_dir_first_file.hello_sub_dir_first_file": "",
-        "i18n.test_file.empty_value": "Locale translation",
         "i18n.test_file.form_button_aria_label": ".انقر هنا لتقديم النموذج",
         "i18n.test_file.fox_image_alt_text": "الثعلب البني السريع يقفز فوق الكلب الكسول",
         "i18n.test_file.hello_test_file": "",

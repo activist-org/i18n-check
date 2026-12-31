@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n-src file has keys that are not used in the codebase.
+Check if the i18n-src file has keys that are not used in the codebase.
 
 If yes, suggest that they be removed from the i18n-src.
 
@@ -9,7 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -uk
-We need the message for the option to delete the keys.
+>>> i18n-check -uk -f  # to delete unused keys automatically
 """
 
 import json
@@ -141,11 +141,11 @@ def unused_keys_check(unused_keys: list[str], all_checks_enabled: bool = False) 
     return True
 
 
-def _remove_unused_keys_from_all_target_files(
+def _delete_unused_keys_from_all_target_files(
     json_files: list[str], target_files_updated: int, unused_keys: list[str]
 ) -> int:
     """
-    Helper method to remove unused keys from target files.
+    Helper function to delete unused keys from target files.
 
     Parameters
     ----------
@@ -232,7 +232,7 @@ def unused_keys_check_and_delete(
 
         json_files = get_all_json_files(directory=config_i18n_directory)
         target_files_updated = 0
-        target_files_updated = _remove_unused_keys_from_all_target_files(
+        target_files_updated = _delete_unused_keys_from_all_target_files(
             json_files, target_files_updated, unused_keys
         )
 

@@ -108,6 +108,7 @@ class TestUtils(unittest.TestCase):
 
     def test_collect_files_to_check(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
+            temp_dir_path = Path(temp_dir)
             skip_dir = os.path.join(temp_dir, "skip_dir")
             os.makedirs(skip_dir)
 
@@ -123,7 +124,7 @@ class TestUtils(unittest.TestCase):
                 f.write("test")
 
             result = collect_files_to_check(
-                directories=[temp_dir],
+                directories=[temp_dir_path],
                 file_types_to_check=[".txt"],
                 directories_to_skip=[Path(temp_dir) / "skip_dir"],
                 files_to_skip=[Path(temp_dir) / "skip.txt"],

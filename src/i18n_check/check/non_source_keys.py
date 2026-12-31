@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if the i18n target JSON files have keys that are not in the source file.
+Check if the i18n target JSON files have keys that are not in the source file.
 
 If yes, suggest that they be removed from the their respective JSON files.
 
@@ -9,6 +9,7 @@ Examples
 Run the following script in terminal:
 
 >>> i18n-check -nsk
+>>> i18n-check -al -f  # to delete non-source keys automatically
 """
 
 import json
@@ -146,11 +147,11 @@ def non_source_keys_check(
     return True
 
 
-def _remove_non_source_keys(
+def _delete_non_source_keys(
     keys_to_remove: set[str], target_data: dict, keys_removed_from_file: int
 ) -> tuple[int, dict]:
     """
-    Helper function to remove non source keys.
+    Helper function to delete non source keys.
 
     Parameters
     ----------
@@ -172,6 +173,7 @@ def _remove_non_source_keys(
         if key in target_data:
             del target_data[key]
             keys_removed_from_file += 1
+
     return (keys_removed_from_file, target_data)
 
 
@@ -218,7 +220,7 @@ def non_source_keys_check_and_delete(
             keys_removed_from_file = 0
 
             # Remove non-source keys.
-            keys_removed_from_file, target_data = _remove_non_source_keys(
+            keys_removed_from_file, target_data = _delete_non_source_keys(
                 keys_to_remove, target_data, keys_removed_from_file
             )
 

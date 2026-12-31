@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Checks if alt text keys (ending with '_alt_text') have appropriate punctuation.
+Check if alt text keys (ending with '_alt_text') have appropriate punctuation.
 
 Alt texts should end with periods as they provide descriptive content
 that forms complete sentences for screen readers and accessibility tools.
